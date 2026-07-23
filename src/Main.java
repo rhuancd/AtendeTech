@@ -23,9 +23,6 @@ public class Main {
             new Produto("Monitor Gamer Samsung Odyssey G30 144 Hz", 1000.00, 0)
         };
 
-        System.out.println("AtendeTech iniciado!");
-        System.out.print("Qual produto você procura? ");
-
         String pesquisa = normalizer(scanner.nextLine());
         Produto produtoEncontrado = null;
 
