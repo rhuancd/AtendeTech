@@ -1,18 +1,15 @@
-import java.util.Scanner;
 import java.text.Normalizer;
 import java.util.Scanner;
-
-
 
 public class Main {
 
     public static String normalizer(String texto) {
-    return Normalizer
-    .normalize(texto, Normalizer.Form.NFD)
-    .replaceAll("\\p{M}", "")
-    .toLowerCase()
-    .trim();
-}
+        return Normalizer
+            .normalize(texto, Normalizer.Form.NFD)
+            .replaceAll("\\p{M}", "")
+            .toLowerCase()
+            .trim();
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -23,31 +20,46 @@ public class Main {
             new Produto("Monitor Gamer Samsung Odyssey G30 144 Hz", 1000.00, 0)
         };
 
-        String pesquisa = normalizer(scanner.nextLine());
-        Produto produtoEncontrado = null;
+        while (true) {
+            System.out.println("\nAtendeTech - Pesquisa de Produtos");
+            System.out.println("Digite 'lista' para ver o catalogo ou 'sair' para encerrar o progrma.");
+            System.out.print("Qual produto voce deseja pesquisar? ");
+            
+            String pesquisa = normalizer(scanner.nextLine());
 
-        for (Produto produto : catalogo) {
-            String nome = normalizer(produto.getNome());
-
-            if (nome.contains(pesquisa)) {
-                produtoEncontrado = produto;
+            if (pesquisa.equals("sair")) {
+                System.out.println("Encerrando o programa...");
                 break;
             }
-        }   
 
-        if (produtoEncontrado == null) {
-            System.out.println("Produto não encontrado.");
-        } else if (produtoEncontrado.getEstoque() == 0) {
-            System.out.println(
-                "Encontramos " + produtoEncontrado.getNome()
-                + ", mas estamos sem estoque no momento."
-            );
-        } else {
-            System.out.println("Produto: " + produtoEncontrado.getNome());
-            System.out.printf("Preço: R$ %.2f%n", produtoEncontrado.getPreco());
-            System.out.println(
-                "Estoque: " + produtoEncontrado.getEstoque() + " unidades"
-            );
+            Produto produtoEncontrado = null;
+
+            for (Produto produto : catalogo) {
+                String nome = normalizer(produto.getNome());
+
+                if (nome.contains(pesquisa)) {
+                    produtoEncontrado = produto;
+                    break;
+                }
+            }
+
+            if (produtoEncontrado == null) {
+                System.out.println("Produto não encontrado.");
+            } else if (produtoEncontrado.getEstoque() == 0) {
+                System.out.println(
+                    "Encontramos " + produtoEncontrado.getNome()
+                    + ", mas estamos sem estoque no momento."
+                );
+            } else {
+                System.out.println("Produto: " + produtoEncontrado.getNome());
+                System.out.printf(
+                    "Preço: R$ %.2f%n",
+                    produtoEncontrado.getPreco()
+                );
+                System.out.println(
+                    "Estoque: " + produtoEncontrado.getEstoque() + " unidades"
+                );
+            }
         }
 
         scanner.close();
